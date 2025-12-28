@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h2>📚 Books Manager</h2>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>My Book Collection</h1>
+
+        <form id="bookForm">
+            <input type="text" id="bookTitle" placeholder="Book Title (Unique)" required>
+            <input type="text" id="author" placeholder="Author Name" required>
+            <input type="text" id="genre" placeholder="Genre (e.g., Fiction, Mystery)" required>
+            <input type="number" id="year" placeholder="Publication Year (optional)" min="1000" max="2025">
+            
+            <select id="status" required>
+                <option value="">-- Select Reading Status --</option>
+                <option value="Want to Read">Want to Read</option>
+                <option value="Currently Reading">Currently Reading</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <select id="rating">
+                <option value="">-- Rate this book (optional) --</option>
+                <option value="5">⭐⭐⭐⭐⭐ (5 stars)</option>
+                <option value="4">⭐⭐⭐⭐ (4 stars)</option>
+                <option value="3">⭐⭐⭐ (3 stars)</option>
+                <option value="2">⭐⭐ (2 stars)</option>
+                <option value="1">⭐ (1 star)</option>
+            </select>
+
+            <textarea id="review" placeholder="Write your review here (optional)" rows="4"></textarea>
+
+            <button type="submit" id="submitBtn">Add Book</button>
+        </form>
+
+        <section class="view-section">
+            <h2>Table View</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Genre</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Rating</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="7" class="empty-state">No books yet. Add your first book above!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="view-section">
+            <h2>Card View</h2>
+            <div id="cardContainer" class="cards">
+                <p class="empty-state">No books to display</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Books Manager</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
